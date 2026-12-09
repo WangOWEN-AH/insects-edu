@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>换赛道方案 · 从工业固废到《昆虫记》自然教育</title>
+<style>
+:root{
+  --text:#1A1B1C; --sub:#6B7280; --bg:#F4F3EE; --card:#FFFFFF;
+  --line:#E4E3DD; --accent:#94D8C3;
+  --m1:#5FBFB8; --m2:#6FB3D9; --m3:#A98BD1; --m4:#D89B5E; --m5:#9BBBF4; --m6:#8FBF7A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:'PingFang SC','Microsoft YaHei','Segoe UI',Roboto,Arial,sans-serif;
+  font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:26px;line-height:1.35;margin:0 0 8px;letter-spacing:-.3px}
+h2{font-size:17px;margin:0 0 4px;font-weight:600}
+h3{font-size:15px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.sub{color:var(--sub);font-size:13px}
+.hd{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.tag{display:inline-block;font-size:12px;color:#2F5E52;background:rgba(148,216,195,.28);
+  border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+section{margin:0 0 34px}
+.sechead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.num{font-family:Consolas,monospace;font-size:12px;color:#9AA1AA;border:1px solid var(--line);
+  border-radius:6px;padding:0 6px;line-height:20px}
+.card{background:var(--card);border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:16px 18px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kpi{flex:1 1 170px;min-width:0;background:var(--card);border:1px solid rgba(0,0,0,.07);
+  border-radius:14px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--sub)}
+.kpi .v{font-size:23px;font-weight:600;margin-top:2px;letter-spacing:-.5px}
+.kpi .n{font-size:12px;color:var(--sub);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);
+  border:1px solid rgba(0,0,0,.07);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#FAF9F5;font-weight:600;font-size:12.5px;color:#3E4348}
+tr:last-child td{border-bottom:none}
+td.c,th.c{text-align:center;white-space:nowrap}
+.fig{background:var(--card);border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:14px 14px 10px;margin-top:12px}
+.fig svg{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:#40454C}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.routes{display:flex;flex-direction:column;gap:12px}
+.route{background:var(--card);border:1px solid rgba(0,0,0,.07);border-radius:14px;
+  padding:14px 16px;border-left:4px solid var(--line)}
+.route.a{border-left-color:var(--m1)}.route.b{border-left-color:var(--m2)}
+.route.c{border-left-color:var(--m3)}.route.d{border-left-color:var(--m4)}
+.route.e{border-left-color:var(--m5)}.route.f{border-left-color:var(--m6)}
+.route .rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.route .money{font-size:13px;font-weight:600;color:#1F3A46;white-space:nowrap}
+.route .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 8px;font-size:12px;color:var(--sub)}
+.route .meta b{font-weight:600;color:#3E4348}
+.tl{position:relative;margin:6px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#E0DED6}
+.tl .node{position:relative;margin:0 0 18px}
+.tl .node::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--accent)}
+.tl .ph{font-size:13px;font-weight:600}
+.tl .when{font-size:12px;color:var(--sub);margin-left:6px;font-weight:400}
+.tl .gate{margin-top:6px;font-size:12.5px;background:rgba(82,196,26,.10);border-left:3px solid #52C41A;
+  padding:6px 10px;border-radius:0 8px 8px 0}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:5px 0}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}
+.callout{background:rgba(250,173,20,.10);border-left:4px solid #FAAD14;border-radius:0 12px 12px 0;
+  padding:12px 14px;font-size:13px;margin-bottom:10px}
+.callout.red{background:rgba(234,102,104,.09);border-left-color:#EA6668}
+.callout.blue{background:rgba(148,216,195,.18);border-left-color:#5FBFB8}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--sub)}
+@media (max-width:480px){
+  .wrap{padding:20px 14px 40px}
+  h1{font-size:21px}
+  .kpi .v{font-size:20px}
+  th,td{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <div class="sub" style="margin-bottom:6px">换赛道方案 · 2026-12-09</div>
+  <h1>从「工业固废服务」转向「《昆虫记》自然教育」</h1>
+  <p class="sub" style="margin:8px 0 0">
+    这次转向不是换个题材，是把生意从<strong>卖人天</strong>换成<strong>卖内容</strong>：
+    前者一单跑一次现场，后者一份内容卖很多次。《昆虫记》刚好是公有领域里最适合改编的母本——
+    有故事、有科学方法、有情感，而且不用付版权费。
+  </p>
+  <div style="margin-top:12px">
+    <span class="tag">公版母本 · 零版权成本</span>
+    <span class="tag">本地出图 + 本地写作</span>
+    <span class="tag">北方昆虫季 5–9 月</span>
+  </div>
+</div>
+
+<section>
+  <div class="sechead"><span class="num">01</span><h2>先说清：为什么这次换赛道不是拍脑袋</h2></div>
+  <div class="card">
+    <table>
+      <thead><tr><th>维度</th><th>旧赛道：工业固废 AI 服务</th><th>新赛道：《昆虫记》自然教育</th></tr></thead>
+      <tbody>
+        <tr><td>交付形态</td><td>一份方案、一次汇报，做完就结束</td><td>一个主题可裂变出视频、音频、绘本、课程四份产物</td></tr>
+        <tr><td>获客方式</td><td>靠行业关系，一个客户谈 1–3 个月</td><td>内容本身就是广告，家长看到就会问</td></tr>
+        <tr><td>你的成本</td><td>时间几乎全部花在沟通与改稿</td><td>时间花在选题，写作与出图由本地 AI 承担</td></tr>
+        <tr><td>竞争壁垒</td><td>行业经验，别人抄不走但市场太小</td><td>内容产能，别人一天一条你一天十条</td></tr>
+        <tr><td>天花板</td><td>受限于你一个人能跑几家企业</td><td>受限于内容能被多少人看到</td></tr>
+        <tr><td>最怕的事</td><td>客户压价、账期长</td><td>内容没人看、科普讲错</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout blue" style="margin-top:12px">
+    <b>能力迁移的逻辑：</b>你已经拥有一台能稳定出绘本级插画、能写结构化长文的机器。
+    在工业赛道，这套产能只能服务一个客户；在内容赛道，同一套产能可以直接变成产品。
+    这不是从零开始，是把已经建好的工厂换个产品线。
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">02</span><h2>六条路，先看位置再看热闹</h2></div>
+  <p class="sub" style="margin-top:-4px">横轴是上手门槛，纵轴是稳定期月收入潜力（万元）；气泡大小表示与你现有条件（机器产能 + 表达能力 + 长春本地资源）的匹配度。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 760 420" role="img" aria-label="自然教育六条路径的定位图">
+      <rect x="70" y="40" width="660" height="320" fill="none" stroke="#E8E6DE"/>
+      <g stroke="#EFEDE6">
+        <line x1="70" y1="296" x2="730" y2="296"/>
+        <line x1="70" y1="232" x2="730" y2="232"/>
+        <line x1="70" y1="168" x2="730" y2="168"/>
+        <line x1="70" y1="104" x2="730" y2="104"/>
+        <line x1="202" y1="40" x2="202" y2="360"/>
+        <line x1="334" y1="40" x2="334" y2="360"/>
+        <line x1="466" y1="40" x2="466" y2="360"/>
+        <line x1="598" y1="40" x2="598" y2="360"/>
+      </g>
+      <line x1="70" y1="360" x2="730" y2="360" stroke="#C9C6BC" stroke-width="1.5"/>
+      <line x1="70" y1="40" x2="70" y2="360" stroke="#C9C6BC" stroke-width="1.5"/>
+      <g font-size="11" fill="#8A9098" font-family="Consolas,monospace">
+        <text x="64" y="364" text-anchor="end">0</text>
+        <text x="64" y="300" text-anchor="end">1</text>
+        <text x="64" y="236" text-anchor="end">2</text>
+        <text x="64" y="172" text-anchor="end">3</text>
+        <text x="64" y="108" text-anchor="end">4</text>
+        <text x="202" y="377" text-anchor="middle">2</text>
+        <text x="334" y="377" text-anchor="middle">4</text>
+        <text x="466" y="377" text-anchor="middle">6</text>
+        <text x="598" y="377" text-anchor="middle">8</text>
+        <text x="730" y="377" text-anchor="middle">10</text>
+      </g>
+      <text x="400" y="398" text-anchor="middle" font-size="12" fill="#5A6068">上手门槛 →</text>
+      <text x="24" y="200" text-anchor="middle" font-size="12" fill="#5A6068" transform="rotate(-90 24 200)">月收入潜力（万元）</text>
+
+      <circle cx="334" cy="264" r="26" fill="#5FBFB8" opacity=".93"/>
+      <text x="334" y="269" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">A</text>
+
+      <circle cx="466" cy="200" r="30" fill="#6FB3D9" opacity=".93"/>
+      <text x="466" y="205" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">B</text>
+
+      <circle cx="268" cy="308.8" r="22" fill="#A98BD1" opacity=".93"/>
+      <text x="268" y="313.8" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">C</text>
+
+      <circle cx="532" cy="321.6" r="20" fill="#D89B5E" opacity=".93"/>
+      <text x="532" y="326.6" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">D</text>
+
+      <circle cx="499" cy="283.2" r="18" fill="#9BBBF4" opacity=".95"/>
+      <text x="499" y="288.2" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">E</text>
+
+      <circle cx="664" cy="91.2" r="24" fill="#8FBF7A" opacity=".95"/>
+      <text x="664" y="96.2" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">F</text>
+    </svg>
+    <div class="lg">
+      <span><i class="dot" style="background:#5FBFB8"></i>A · 亲子研学（半日营/一日营）</span>
+      <span><i class="dot" style="background:#6FB3D9"></i>B · 幼儿园/学校课程包</span>
+      <span><i class="dot" style="background:#A98BD1"></i>C · 科普短视频/图文账号</span>
+      <span><i class="dot" style="background:#D89B5E"></i>D · AI 绘本/童书出版</span>
+      <span><i class="dot" style="background:#9BBBF4"></i>E · 自然观察文创/手册</span>
+      <span><i class="dot" style="background:#8FBF7A"></i>F · 黑水虻生物转化（重资产）</span>
+    </div>
+    <div class="note">纵轴为经验估算的稳定期水平，不是承诺收入；F 的高位建立在前期数十万级投入之上，与 A–E 不在一个量级。</div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">03</span><h2>每条路的真话：钱从哪来、坑在哪</h2></div>
+  <div class="routes">
+
+    <div class="route b">
+      <div class="rh"><h3>B · 幼儿园/学校课程包（推荐做主线）</h3><span class="money">5,000–50,000 元 / 校 / 学期</span></div>
+      <div class="meta"><span>门槛 <b>6/10</b></span><span>见钱周期 <b>1–3 个月</b></span><span>稳定性 <b>最高</b></span></div>
+      <p style="margin:0">卖的不是课，是「一学期 16 课时的完整交付」：课件、教具清单、师资培训、家长反馈表。园所最缺的是能直接上的科学课，最怕的是老师不会讲。</p>
+      <p style="margin:8px 0 0"><b>为什么适合你：</b>本地 AI 能把 16 课时全部素材一次做完，边际成本接近零；而园所采购看的是「东西齐不齐」，正是你的强项。</p>
+      <p style="margin:6px 0 0"><b>坑：</b>决策链长，通常要谈到园长甚至区教研；一旦签下来续费很稳，所以第一个客户值得让利。</p>
+      <p style="margin:6px 0 0"><b>第一步：</b>先做 1 个完整课时包（课件 + 教具清单 + 15 分钟示范课视频），拿 3 家幼儿园试讲。</p>
+    </div>
+
+    <div class="route a">
+      <div class="rh"><h3>A · 亲子研学（最快现金流）</h3><span class="money">200–500 元/人 · 单场营收 3,000–8,000 元</span></div>
+      <div class="meta"><span>门槛 <b>4/10</b></span><span>见钱周期 <b>2–4 周</b></span><span>季节性 <b>强（5–9 月）</b></span></div>
+      <p style="margin:0">净月潭、南湖公园、城市绿地都是现成场地。一场 10–15 组家庭，半天，主题就是《昆虫记》里的一章：找蝉蜕、看蚂蚁、夜观萤火虫。</p>
+      <p style="margin:8px 0 0"><b>钱在哪：</b>单场毛利通常在三到五成，真正值钱的是家长群——研学报名的家长，是课程包和绘本的第一批付费用户。</p>
+      <p style="margin:6px 0 0"><b>坑：</b>安全责任最重，每次必须买保险、配助教、定应急流程；北方冬天没虫，11 月到次年 4 月必须换成室内课或线上内容。</p>
+      <p style="margin:6px 0 0"><b>第一步：</b>先用一场免费的 10 组家庭试跑，把流程、话术、安全预案跑顺，再收费。</p>
+    </div>
+
+    <div class="route c">
+      <div class="rh"><h3>C · 科普短视频 / 图文账号（获客渠道，不是主业）</h3><span class="money">0–8,000 元/月（早期）</span></div>
+      <div class="meta"><span>门槛 <b>3/10</b></span><span>见钱周期 <b>3–6 个月</b></span><span>波动 <b>最大</b></span></div>
+      <p style="margin:0">你的优势是产能：一个主题能同时产出 60 秒口播、3 分钟分镜、绘本页、图文笔记。别人一周一条，你一天三条。</p>
+      <p style="margin:8px 0 0"><b>但：</b>平台分成极低，靠播放量赚钱是幻觉。账号的真实作用是<strong>让长春的家长和园长看见你</strong>，然后来报名。</p>
+      <p style="margin:6px 0 0"><b>第一步：</b>不要做泛科普，做「长春本地能看到的虫」，蹭地域流量，也顺便筛出本地客户。</p>
+    </div>
+
+    <div class="route d">
+      <div class="rh"><h3>D · AI 绘本 / 童书出版（资产，不是现金流）</h3><span class="money">版税 6–10% · 众筹单本 2–8 万元</span></div>
+      <div class="meta"><span>门槛 <b>7/10</b></span><span>见钱周期 <b>6–18 个月</b></span><span>匹配度 <b>中</b></span></div>
+      <p style="margin:0">《昆虫记》公版可直接改编，插画用本地模型批量出，一本 24 页绘本的内容成本能压到几千元。做成电子书上架、印刷众筹、或投稿出版社。</p>
+      <p style="margin:8px 0 0"><b>坑：</b>出版周期长、渠道分成高、AI 插画在出版环节仍有争议，很多出版社要求画师重绘。</p>
+      <p style="margin:6px 0 0"><b>定位：</b>当作品集和信任状用——「我出过一本昆虫绘本」比任何销售话术都好使。</p>
+    </div>
+
+    <div class="route e">
+      <div class="rh"><h3>E · 自然观察文创（手册 / 观察盒 / 标本）</h3><span class="money">单件 30–150 元 · 毛利 40–60%</span></div>
+      <div class="meta"><span>门槛 <b>6.5/10</b></span><span>见钱周期 <b>2–4 个月</b></span><span>匹配度 <b>中</b></span></div>
+      <p style="margin:0">《长春常见昆虫观察手册》这类产品，内容你能做，印刷和供应链要另找。适合作为研学附赠品提升客单价，单独做需要囤货。</p>
+      <p style="margin:6px 0 0"><b>建议：</b>先做成 PDF 电子版随课程赠送，验证需求后再谈印刷。</p>
+    </div>
+
+    <div class="route f">
+      <div class="rh"><h3>F · 黑水虻生物转化（大棋，单独立项）</h3><span class="money">规模后月毛利可达数万元 · 前期投入 50–200 万元</span></div>
+      <div class="meta"><span>门槛 <b>9/10</b></span><span>见钱周期 <b>12 个月以上</b></span><span>匹配度 <b>与你的固废背景最高</b></span></div>
+      <p style="margin:0">用黑水虻处理餐厨与有机固废，产出虫蛋白饲料和虫粪有机肥。这是把「昆虫」真正做成生意的路，也和你原来的固废资源完全接得上——《昆虫记》里蜣螂处理粪便的观察，正好是最好的科普叙事入口。</p>
+      <p style="margin:8px 0 0"><b>为什么现在不做：</b>场地、环评、养殖技术、下游收购，缺一样都跑不通；投入是前五条路的几十倍，不能作为起步动作。</p>
+      <p style="margin:6px 0 0"><b>怎么埋线：</b>做内容时顺手积累「昆虫处理有机废弃物」的科普素材，等有人来问，就是你切进去的信号。</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">04</span><h2>内容生产线：一本书怎么变成一学期的货</h2></div>
+  <table>
+    <thead><tr><th>工位</th><th>做什么</th><th>用什么</th><th class="c">单条耗时</th></tr></thead>
+    <tbody>
+      <tr><td>选篇</td><td>从《昆虫记》挑一章，定主题与年龄段</td><td>知识库检索</td><td class="c">10 分钟</td></tr>
+      <tr><td>改写</td><td>出脚本 / 绘本分镜 / 教案三版初稿</td><td>本地 Qwen3-8B</td><td class="c">2 分钟/版</td></tr>
+      <tr><td>出图</td><td>绘本页、封面、宣传图</td><td>本地 SDXL</td><td class="c">15 秒/张</td></tr>
+      <tr><td>配音</td><td>音频故事、口播</td><td>待装 TTS</td><td class="c">—</td></tr>
+      <tr><td>成片</td><td>剪辑、字幕、封面</td><td>剪映</td><td class="c">30 分钟</td></tr>
+      <tr><td>审校</td><td>物种名、学名、法布尔原文核对</td><td>人工，不可省</td><td class="c">20 分钟</td></tr>
+    </tbody>
+  </table>
+  <div class="note">这条线的意义：一个主题的四种形态（视频/音频/绘本/教案）共用一次选题和一次审校，边际成本被摊薄到很低。真正不能省的是最后那 20 分钟人工审校——科普讲错一次，账号和口碑一起没了。</div>
+  <div class="callout" style="margin-top:12px">
+    <b>已实测跑通的最小闭环（本机，无外部服务）：</b>主题「圣甲虫滚粪球」→ 生成 3 分钟儿童科普脚本（1,028 字，62 秒）→ 生成绘本风插画（1024px，约 16 秒/张）。<br>
+    同时暴露了两个必须写进流程的现实：<strong>①</strong> 模型会编造章节出处与行为细节，脚本里引用的法布尔原文章节必须逐条回查；<strong>②</strong> 它能画好"虫"，但画不稳"虫在做什么"——推球这种动作关系 3 次里只有 1 次勉强成立。所以插画环节必须留人工挑图/修图的工时，不能按"一键成书"估算成本。
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">05</span><h2>90 天：先用一个园所验证，再谈复制</h2></div>
+  <div class="card">
+    <div class="tl">
+      <div class="node">
+        <div class="ph">阶段一 · 做出一个能拿出手的样品<span class="when">第 1–21 天</span></div>
+        <ul>
+          <li>选 4 个主题：圣甲虫、蝉、萤火虫、蜘蛛（覆盖不同年龄段）</li>
+          <li>每个主题产出：3 分钟脚本 + 8 张插画 + 1 份教案</li>
+          <li>做 1 个完整课时包（课件 + 教具清单 + 15 分钟示范课视频）</li>
+        </ul>
+        <div class="gate">过关标准：陌生人看完样品，能一句话说出「这是给几岁孩子上的什么课」。</div>
+      </div>
+      <div class="node">
+        <div class="ph">阶段二 · 三家试讲，一场收费研学<span class="when">第 22–55 天</span></div>
+        <ul>
+          <li>拿课时包找 3 家幼儿园免费试讲，收集园长和老师的真实反馈</li>
+          <li>同期办 1 场 10 组家庭的付费研学（哪怕只收成本价）</li>
+          <li>把试讲和研学的视频剪成 3 条短视频，作为获客素材</li>
+        </ul>
+        <div class="gate">过关标准：至少 1 家愿意谈价格，或 1 场研学有 8 组以上家庭付费。</div>
+      </div>
+      <div class="node">
+        <div class="ph">阶段三 · 签下第一个学期，跑通交付<span class="when">第 56–90 天</span></div>
+        <ul>
+          <li>把课时包补齐到 16 课时，做成可交付的标准产品</li>
+          <li>签下第一单（哪怕低于标价），完整跑一遍交付</li>
+          <li>沉淀交付 SOP：备课、教具、师资培训、家长沟通</li>
+        </ul>
+        <div class="gate">过关标准：交付完整一学期，家长满意度可量化，为第二家复制节省 60% 工时。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">06</span><h2>收入预期：三种投入力度</h2></div>
+  <div class="fig">
+    <svg viewBox="0 0 760 340" role="img" aria-label="换赛道后 0 到 12 个月的月收入预估">
+      <rect x="60" y="40" width="650" height="245" fill="none" stroke="#E8E6DE"/>
+      <g stroke="#EFEDE6">
+        <line x1="60" y1="209.6" x2="710" y2="209.6"/>
+        <line x1="60" y1="134.2" x2="710" y2="134.2"/>
+        <line x1="60" y1="58.8" x2="710" y2="58.8"/>
+      </g>
+      <g font-size="11" fill="#8A9098" font-family="Consolas,monospace">
+        <text x="54" y="289" text-anchor="end">0</text>
+        <text x="54" y="213.6" text-anchor="end">2</text>
+        <text x="54" y="138.2" text-anchor="end">4</text>
+        <text x="54" y="62.8" text-anchor="end">6</text>
+        <text x="60" y="305" text-anchor="middle">1月</text>
+        <text x="178.2" y="305" text-anchor="middle">3月</text>
+        <text x="355.5" y="305" text-anchor="middle">6月</text>
+        <text x="532.7" y="305" text-anchor="middle">9月</text>
+        <text x="710" y="305" text-anchor="middle">12月</text>
+      </g>
+      <text x="385" y="330" text-anchor="middle" font-size="12" fill="#5A6068">启动后月数 →</text>
+      <text x="20" y="162" text-anchor="middle" font-size="12" fill="#5A6068" transform="rotate(-90 20 162)">月收入（万元）</text>
+
+      <polyline fill="none" stroke="#B9BEC7" stroke-width="2.5" stroke-dasharray="6 4"
+        points="60,277.5 119.1,269.9 178.2,262.4 355.5,254.8 532.7,251.1 710,247.3"/>
+      <polyline fill="none" stroke="#5FBFB8" stroke-width="2.8"
+        points="60,273.7 119.1,254.8 178.2,239.8 355.5,217.1 532.7,202.1 710,187.0"/>
+      <polyline fill="none" stroke="#2E8B1F" stroke-width="2.8"
+        points="60,266.2 119.1,239.8 178.2,209.6 355.5,171.9 532.7,141.7 710,115.4"/>
+
+      <circle cx="710" cy="115.4" r="4.5" fill="#2E8B1F"/>
+      <text x="700" y="108" text-anchor="end" font-size="11.5" fill="#2E8B1F" font-weight="600">4.5 万</text>
+      <circle cx="710" cy="187.0" r="4.5" fill="#5FBFB8"/>
+      <text x="700" y="180" text-anchor="end" font-size="11.5" fill="#2F7C74" font-weight="600">2.6 万</text>
+      <circle cx="710" cy="247.3" r="4.5" fill="#B9BEC7"/>
+      <text x="700" y="240" text-anchor="end" font-size="11.5" fill="#7A8087" font-weight="600">1.0 万</text>
+    </svg>
+    <div class="lg">
+      <span><i class="dot" style="background:#B9BEC7"></i>保守：只做研学，不做课程包</span>
+      <span><i class="dot" style="background:#5FBFB8"></i>中性：研学 + 1–2 家课程包</span>
+      <span><i class="dot" style="background:#2E8B1F"></i>乐观：课程包复制到 4 家 + 绘本带来曝光</span>
+    </div>
+    <div class="note">假设：单人起步、每周投入 25–30 小时、长春本地市场、北方昆虫季 5–9 月。曲线已考虑冬季收入下滑。估算模型，不是承诺。</div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">07</span><h2>四个会致命的细节</h2></div>
+  <div class="callout red">
+    <b>版权分两层。</b>《昆虫记》原文公版，随便改编；但市面上的中文译本、插图、纪录片片段都受保护。你只能依据原著内容自己重写，不能把别人的译文或插画拿来用。
+  </div>
+  <div class="callout red">
+    <b>科普出错，比不更新更伤。</b>物种中文名、学名、习性必须核。AI 会一本正经编学名，每一条内容的最后 20 分钟人工审校不能省。
+  </div>
+  <div class="callout">
+    <b>北方只有五个月。</b>5–9 月是昆虫季，10 月以后没有活体可看。全年产品必须提前设计：冬季转标本观察、室内饲养（面包虫、蚂蚁工坊）、线上音频课。
+  </div>
+  <div class="callout">
+    <b>别同时开两条战线。</b>旧赛道的固废客户还在，但方案类业务吃的是你的整块时间。建议保留 1–2 个老客户维持现金流，其余精力全押新赛道 90 天。
+  </div>
+</section>
+
+<footer>
+  <p style="margin:0 0 6px"><b>口径说明</b>：赛道门槛与收入为市场经验估算区间，非承诺；《昆虫记》为公有领域作品，改编须自行重写、不得使用他人译本与插图；本地出图/写作性能取自本机实测（1024px 约 16 秒/张、30 步；1,000 字脚本约 60 秒）。</p>
+  <p style="margin:0">配套产出：3 分钟科普脚本样例、绘本风格插画、可复用生成脚本（见附件）。</p>
+</footer>
+
+</div>
+</body>
+</html>
